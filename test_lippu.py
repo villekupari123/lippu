@@ -51,3 +51,6 @@ def test_kokonaishinta_9_aikuista_ei_alennusta():
 
 def test_kokonaishinta_10_aikuista_alennus():
     assert kokonaishinta([30] * 10) == 135.0
+
+def test_opiskelijan_hinta():
+    assert lippuhinta(20, opiskelija=True) == 10.0
