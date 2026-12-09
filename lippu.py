@@ -12,12 +12,12 @@ Vaatimukset:
 LAPSI_HINTA = 8.0
 AIKUINEN_HINTA = 15.0
 ELAKELAINEN_HINTA = 10.0
+OPISKELIJA_HINTA = 10.0
 RYHMAN_KOKO = 10
 RYHMA_ALENNUS = 0.10
 
 
-def lippuhinta(ika):
-    """Palauttaa yhden lipun hinnan euroina iän perusteella."""
+def lippuhinta(ika, opiskelija=False):
     if ika < 0 or ika > 120:
         raise ValueError("Ikä on virheellinen")
     if ika < 7:
@@ -25,6 +25,8 @@ def lippuhinta(ika):
     if ika <= 17:
         return LAPSI_HINTA
     if ika <= 64:
+        if opiskelija:
+            return OPISKELIJA_HINTA
         return AIKUINEN_HINTA
     return ELAKELAINEN_HINTA
 
